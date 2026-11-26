@@ -33,6 +33,12 @@ public class SearchDocument : IAuditableEntity
     /// <summary>Welk embedding-model dit vector geproduceerd heeft - wissel je van model, dan zijn oude vectors niet meer vergelijkbaar met nieuwe.</summary>
     public string Model { get; set; } = string.Empty;
 
+    /// <summary>
+    /// SHA-256 (hex) van de volledige inhoud bij het embedden: is die bij de volgende keer indexeren gelijk (en het
+    /// model ook), dan hoeft het bestand niet opnieuw ge-embed te worden. Null bij rijen van vóór 26-11-2026.
+    /// </summary>
+    public string? ContentHash { get; set; }
+
     /// <summary>De tekst die geëmbed is (eventueel ingekort) - voor het tonen van een fragment bij een treffer, zonder het bestand opnieuw te hoeven lezen.</summary>
     public string Content { get; set; } = string.Empty;
 

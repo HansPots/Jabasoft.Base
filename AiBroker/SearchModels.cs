@@ -9,6 +9,10 @@ public sealed record SearchIndexFile(string Path, string Content);
 /// model - dezelfde manier waarop <see cref="ChatRequest"/> en
 /// <see cref="EmbedRequest"/> die al expliciet meegeven in plaats van dat
 /// de broker zelf de ingestelde modellen erbij zoekt.
+///
+/// Een bestand dat sinds de vorige keer niet veranderde (zelfde inhoud en model), wordt niet opnieuw ge-embed.
+/// <see cref="RemoveMissing"/>: <see cref="Files"/> is het HELE project, dus wat er voor dit project in de index staat
+/// maar niet in de lijst, is verdwenen en gaat eruit.
 /// </summary>
 public sealed record SearchIndexRequest(
     AiProvider Provider,
@@ -16,10 +20,14 @@ public sealed record SearchIndexRequest(
     string Model,
     string Project,
     IReadOnlyList<SearchIndexFile> Files,
-    string Application);
+    string Application,
+    bool RemoveMissing = false);
 
-/// <summary>Hoeveel bestanden bijgewerkt zijn, en hoeveel overgeslagen (leeg, of het embedden mislukte).</summary>
-public sealed record SearchIndexResult(bool Success, int Indexed, int Skipped, string? ErrorMessage);
+/// <summary>
+/// Hoeveel bestanden opnieuw ge-embed zijn, hoeveel overgeslagen (leeg, of het embedden mislukte), hoeveel ongewijzigd
+/// bleven en hoeveel er als verdwenen uit de index gingen.
+/// </summary>
+public sealed record SearchIndexResult(bool Success, int Indexed, int Skipped, string? ErrorMessage, int Unchanged = 0, int Removed = 0);
 
 /// <summary>
 /// Een semantische zoekvraag: dezelfde vraag naar een vector, vergeleken
