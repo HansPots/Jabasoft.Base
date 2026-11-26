@@ -3,8 +3,8 @@ using System.Diagnostics;
 namespace Jabasoft.Base;
 
 /// <summary>
-/// De achtergronddiensten van de familie (de AI-broker, de beeldservice van ImageFunn, de audioservice van
-/// TabStudio) opruimen die van een eerdere sessie zijn blijven staan.
+/// De achtergronddiensten van de familie (de beeldservice van ImageFunn) opruimen die van een eerdere sessie zijn
+/// blijven staan.
 ///
 /// Zo'n dienst leeft langer dan de app die hem startte. Dat geeft twee problemen: de broker houdt bestanden
 /// van de gedeelde bibliotheek vast, waardoor bouwen mislukt, en een dienst met oude code blijft gewoon in
@@ -15,13 +15,14 @@ namespace Jabasoft.Base;
 ///
 /// De AI-broker valt hier sinds 24-11-2026 BUITEN: een app stopt de broker nooit meer. Hij is een losse
 /// dienst die ook Goose, Hermes, Claude en Jabasoft.Brug gebruiken (zie AiBrokerProcessLauncher).
+/// De audioservice van TabStudio (5320) sinds 26-11-2026 ook: die is van Jabasoft.Brug, en een oude app die hem
+/// opruimt zou hem onder de Brug wegtrekken.
 /// </summary>
 public static class FamilieServices
 {
-    /// <summary>De poorten waarop de diensten luisteren, met hun naam voor het logboek. Zonder de broker (5310).</summary>
+    /// <summary>De poorten waarop de diensten luisteren, met hun naam voor het logboek. Zonder de broker (5310) en zonder TabStudio (5320).</summary>
     public static readonly IReadOnlyList<(string Naam, int Poort)> Diensten =
     [
-        ("TabStudio-audioservice", 5320),
         ("ImageFunn-beeldservice", 5330),
     ];
 
