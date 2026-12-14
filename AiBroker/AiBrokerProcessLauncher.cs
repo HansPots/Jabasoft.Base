@@ -10,7 +10,7 @@ namespace Jabasoft.Base.AiBroker;
 /// the others just find it already reachable.
 ///
 /// Een app stopt de broker NOOIT (besloten 24-11-2026). De broker is een
-/// losse dienst die ook Goose, Hermes, Claude en Jabasoft.Brug gebruiken;
+/// losse dienst die ook Hermes, Claude en Jabasoft.Brug gebruiken;
 /// een app die afsluit weet niet wie hem verder nog nodig heeft. Eerder
 /// stopte <see cref="StopIfUnused"/> hem als de app dacht de laatste te
 /// zijn, maar die telling klopte niet (de Brug stond niet in de lijst) en

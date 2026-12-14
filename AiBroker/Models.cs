@@ -108,19 +108,21 @@ public sealed record AiServerSettings(
     IReadOnlyList<string>? Favorieten = null,
     IReadOnlyDictionary<string, IReadOnlyList<string>>? FavorietenPerOnderdeel = null,
     IReadOnlyList<string>? Verborgen = null,
-    // De modellen van Goose en Hermes OP DEZE SERVER. Voor LM Studio staan ze
-    // in de eigen config van Goose en Hermes (die bestanden blijven de
-    // LM Studio-namen houden); voor Ollama hier, omdat de namen daar anders
-    // zijn. Zo neemt wisselen van chatserver ook het model van Goose en Hermes
-    // mee. Leeg = het chatmodel van deze server. HermesLokaalModel is het
-    // lokale bijtaak-/beeldmodel van de Hermes-kaart.
-    string GooseModel = "",
+    // De modellen van Hermes OP DEZE SERVER. Voor LM Studio staan ze in de
+    // eigen config van Hermes (dat bestand blijft de LM Studio-namen houden);
+    // voor Ollama hier, omdat de namen daar anders zijn. Zo neemt wisselen van
+    // chatserver ook het model van Hermes mee. Leeg = het chatmodel van deze
+    // server. HermesLokaalModel is het lokale bijtaak-/beeldmodel van de
+    // Hermes-kaart.
     string HermesModel = "",
-    string HermesLokaalModel = "")
+    string HermesLokaalModel = "",
+    // Het model dat omschrijvingen verbetert en vertaalt (ImageFunn). Leeg =
+    // het chatmodel van deze server.
+    string VertaalModel = "")
 {
     /// <summary>
     /// Heeft de gebruiker dit model in de modeltabel op "niet tonen" gezet? Dan staat het niet meer in de
-    /// modelkeuzelijsten (AI-, Hermes- en Goose-kaart, en de modellijst die Hermes en Goose via de broker zien) -
+    /// modelkeuzelijsten (AI- en Hermes-kaart, en de modellijst die Hermes via de broker ziet) -
     /// behalve waar het nu ingesteld staat, anders zou een kaart je keuze stilletjes wissen.
     /// </summary>
     public bool IsVerborgen(string model) =>
@@ -173,7 +175,7 @@ public sealed record AiServerSettings(
     /// <summary>De ingestelde modellen, zonder de lege. Dit is wat er aanwezig moet zijn.</summary>
     [JsonIgnore]
     public IReadOnlyList<string> Models =>
-        new[] { ChatModel, EmbedModel, CodeModel, ControleModel, BeeldModel }.Where(m => !string.IsNullOrWhiteSpace(m)).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+        new[] { ChatModel, EmbedModel, CodeModel, ControleModel, BeeldModel, VertaalModel }.Where(m => !string.IsNullOrWhiteSpace(m)).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
 
     /// <summary>
     /// De sleutel waaronder de STANDAARD voor alle modellen staat (Jabasoft,
@@ -262,7 +264,7 @@ public sealed record AiSettings(
     // Provider, dat de chat kiest. De zoekindex hoort bij één
     // embeddingmodel; zou hij met de chatserver meewisselen, dan moest bij
     // elke wissel LM Studio <-> Ollama de hele index opnieuw. Zo wisselt de
-    // chat (en daarmee ook Goose en Hermes) vrij, en blijft de index geldig.
+    // chat (en daarmee ook Hermes) vrij, en blijft de index geldig.
     // Het embeddingmodel zelf staat bij die soort (AiServerSettings.EmbedModel).
     // null = nog niet gekozen (instelling van vóór deze splitsing): de broker
     // zet hem bij het laden vast op de soort die toen gekozen was.

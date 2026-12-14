@@ -14,7 +14,7 @@ namespace Jabasoft.Base;
 /// en daar zou je dan onder wegtrekken.
 ///
 /// De AI-broker valt hier sinds 24-11-2026 BUITEN: een app stopt de broker nooit meer. Hij is een losse
-/// dienst die ook Goose, Hermes, Claude en Jabasoft.Brug gebruiken (zie AiBrokerProcessLauncher).
+/// dienst die ook Hermes, Claude en Jabasoft.Brug gebruiken (zie AiBrokerProcessLauncher).
 /// De audioservice van TabStudio (5320) sinds 26-11-2026 ook: die is van Jabasoft.Brug, en een oude app die hem
 /// opruimt zou hem onder de Brug wegtrekken.
 /// </summary>
